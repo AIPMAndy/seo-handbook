@@ -64,6 +64,8 @@ jobs:
           python3 -m unittest discover -s tests -v
           node tests/check_client.js
       - uses: actions/configure-pages@v5
+      - name: Ensure llms.txt in Pages artifact
+        run: mkdir -p _site && cp llms.txt _site/llms.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
