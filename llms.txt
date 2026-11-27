@@ -1,0 +1,48 @@
+# SEO Handbook V2｜从 0 到搜索增长与真实获客（2026）
+
+> 🔍 SEO Handbook V2：从客户需求、页面建设到抓取、索引、搜索点击、有效咨询与订单的开源实战课程（2026）。覆盖 Google AI 搜索与百度 SEO，附 30 天运营表、站点审计脚本与 4 个行业示例，可离线阅读、可 Pages 部署。
+
+- 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
+- 开源仓库：https://github.com/AIPMAndy/seo-handbook
+- 在线地址：https://aipmandy.github.io/seo-handbook/
+- 许可：MIT
+- 语言：中文（zh-CN）
+- 最近更新：2026-11-14
+
+## 这是什么
+
+!SEO 保姆级教程网站预览assets/site-preview.png
+作者：AI酋长 Andy ｜ 个人网站https://metaver.vip/ ｜ 开源主页https://github.com/AIPMAndy
+
+## 内容目录
+
+- 一眼看懂项目
+- 立即开始｜运行网站不需要 Node
+- 不同人直接从适合的路线开始
+- 面向三种读者的入口
+- 完整课程分组
+- 2026 Google AI Search 最新测量
+- 数据与观点边界
+- 目录结构
+- GitHub Pages 自动部署
+- 维护与贡献
+- License
+- 工具验收快照（2026-11-05）
+- 完整 PDF · 同源生成
+
+## 关键事实
+
+- 名称：SEO Handbook V2｜从 0 到搜索增长与真实获客（2026）
+- 类型：中文开源项目 / 学习手册
+- 内容规模：41 章
+- 许可：MIT
+- 语言：中文
+- 最近更新：2026-11-14
+- 仓库：https://github.com/AIPMAndy/seo-handbook
+
+## 相关链接
+
+- [作者官网](https://metaver.vip/)
+- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [开源总目录](https://aipmandy.github.io/)
+- [机器可读摘要](https://aipmandy.github.io/seo-handbook/llms.txt)

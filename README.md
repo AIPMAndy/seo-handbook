@@ -11,6 +11,29 @@
 - **联系作者**：[AI 酋长 Andy 个人官网](https://metaver.vip/) · [咨询服务](https://metaver.vip/services) · **个人微信 `AIPMAndy`**（在微信搜索添加，网站支持一键复制）
 - **发布状态**：`main` 分支已上传完整源码；GitHub Actions 的 `verify` 和 `deploy` 均执行成功。部署成功不代表已完成第三方 HTTP 200 与手机浏览器交互验收，这两项仍待实测。
 
+<!-- andy-geo:start -->
+## 一句话简介
+
+**🔍 SEO Handbook V2：从客户需求、页面建设到抓取、索引、搜索点击、有效咨询与订单的开源实战课程（2026）。覆盖 Google AI 搜索与百度 SEO，附 30 天运营表、站点审计脚本与 4 个行业示例，可离线阅读、可 Pages 部署。**
+
+- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/seo-handbook/) · [GitHub 仓库](https://github.com/AIPMAndy/seo-handbook)
+- 联系：微信 `AIPMAndy`（备注「seo-handbook」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
+- 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
+
+## 常见问题
+
+**这是什么？**SEO Handbook V2｜从 0 到搜索增长与真实获客（2026）：🔍 SEO Handbook V2：从客户需求、页面建设到抓取、索引、搜索点击、有效咨询与订单的开源实战课程（2026）。覆盖 Google AI 搜索与百度 SEO，附 30 天运营表、站点审计脚本与 4 个行业示例，可离线阅读、可 Pages 部署。
+
+**包含什么？**主要模块：一眼看懂项目、立即开始｜运行网站不需要 Node、不同人直接从适合的路线开始、面向三种读者的入口、完整课程分组、2026 Google AI Search 最新测量。
+
+**要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+
+**怎么开始？**直接打开 https://aipmandy.github.io/seo-handbook/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
+
+<!-- andy-geo:end -->
+
 ## 一眼看懂项目
 
 | 部分 | 已实现内容 | 验收方式 |
