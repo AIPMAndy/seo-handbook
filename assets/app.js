@@ -16,10 +16,20 @@ document.querySelectorAll('[data-copy-wechat]').forEach(button=>{
   });
 });
 
-function refresh(){const checks=all('[data-task]');checks.forEach(el=>{el.checked=tryStorage.get(el.dataset.task)==='1'});let done=checks.filter(el=>el.checked).length;let total=checks.length;const p=byId('currentProgress');if(p&&p.dataset.total){total=Number(p.dataset.total);done=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(prefix)&&(k.slice(prefix.length).match(/^(lesson-\d{2}-\d+|day-\d{2})$/))&&localStorage.getItem(k)==='1')done++}}catch(e){}}if(byId('currentProgress'))byId('currentProgress').textContent=`${done} / ${total} 项`;if(byId('progressBar'))byId('progressBar').style.width=(total?done/total*100:0)+'%';all('[data-day]').forEach(x=>{x.classList.toggle('done',!!x.querySelector('input:checked'))});}
+function refresh(){const checks=all('[data-task]');checks.forEach(el=>{el.checked=tryStorage.get(el.dataset.task)==='1'});let done=checks.filter(el=>el.checked).length;let total=checks.length;const p=byId('currentProgress');if(p&&p.dataset.total){total=Number(p.dataset.total);done=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(prefix)&&(k.slice(prefix.length).match(/^(lesson-\d{2}-\d+|day-\d{2})$/))&&localStorage.getItem(k)==='1')done++}}catch(e){}}if(p?.closest('.se-progress'))p.textContent=done+' / '+total;else if(p)p.textContent=`${done} / ${total} 项`;if(byId('progressBar'))byId('progressBar').style.width=(total?done/total*100:0)+'%';all('[data-day]').forEach(x=>{x.classList.toggle('done',!!x.querySelector('input:checked'))});}
 all('[data-task]').forEach(el=>el.addEventListener('change',()=>{tryStorage.set(el.dataset.task,el.checked?'1':'0');refresh()}));refresh();
-const q=byId('courseSearch');let stage='全部';function filter(){const needle=(q?.value||'').trim().toLocaleLowerCase();let visible=0;all('[data-course]').forEach(x=>{const hitStage=stage==='全部'||x.dataset.stage===stage;const hitWord=(x.dataset.search||'').toLocaleLowerCase().includes(needle);x.classList.toggle('hidden',!(hitStage&&hitWord));if(hitStage&&hitWord)visible++});if(byId('filterCount'))byId('filterCount').textContent=visible+' 章';}
-if(q)q.addEventListener('input',filter);all('[data-filter]').forEach(b=>b.addEventListener('click',()=>{stage=b.dataset.filter;all('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));filter()}));filter();
+const q=byId('courseSearch');let stage='全部';function filter(){const needle=(q?.value||'').trim().toLocaleLowerCase();let visible=0;all('[data-course]').forEach(x=>{const hitStage=stage==='全部'||x.dataset.stage===stage;const hitWord=(x.dataset.search||'').toLocaleLowerCase().includes(needle);x.classList.toggle('hidden',!(hitStage&&hitWord));if(hitStage&&hitWord)visible++});if(byId('filterCount'))byId('filterCount').textContent=visible+' 章';
+ const empty=byId('lessonEmpty');
+ if(empty)empty.hidden=visible!==0;
+}
+byId('resetLessons')?.addEventListener('click',()=>{
+ q.value='';
+ document.querySelector('[data-filter="全部"]').click();
+ q.focus();
+});
+if(q)q.addEventListener('input',filter);
+all('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x.classList.contains('active'))));
+all('[data-filter]').forEach(b=>b.addEventListener('click',()=>{stage=b.dataset.filter;all('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});filter()}));filter();
 function num(id,defaultValue=0){const el=byId(id);let n=Number(el?.value);return Number.isFinite(n)?n:defaultValue}function money(v){return new Intl.NumberFormat('zh-CN',{maximumFractionDigits:0}).format(v)}
 function keyword(){let rel=num('relevance'),intent=num('intent'),proof=num('proof'),cost=Math.max(1,num('cost',1));let score=(rel*intent*proof/cost);if(byId('keywordResult'))byId('keywordResult').innerHTML=`相对优先级 <b>${score.toFixed(1)}</b><p>它只比较你自己的候选题，不是搜索量、排名概率或商业收入预测。请给每个评分写依据。</p>`}
 ['relevance','intent','proof','cost'].forEach(id=>byId(id)?.addEventListener('input',keyword));keyword();
@@ -115,11 +125,32 @@ function gscAnalyze(text){
 function renderGsc(){const tbody=byId('gscTable')?.querySelector('tbody');if(!tbody)return;tbody.replaceChildren();const limit=Number(byId('gscTop').value);for(const r of gscResults.slice(0,limit)){
  const tr=document.createElement('tr');for(const value of [r.label,r.clicks.toLocaleString(),r.impressions.toLocaleString(),(r.ctr*100).toFixed(1)+'%',r.position.toFixed(1),r.score.toFixed(0)]){const td=document.createElement('td');td.textContent=value;tr.appendChild(td);}tbody.appendChild(tr);
  }}
-byId('gscRun')?.addEventListener('click',async()=>{
- gscResults=[];byId('gscDownload').disabled=true;
+const runGsc=byId('gscRun');
+let reportRequest=0;
+function clearReport(){
+ gscResults=[];
+ byId('gscDownload').disabled=true;
+ renderGsc();
+}
+gscFile?.addEventListener('change',()=>{
+ reportRequest++;
+ clearReport();
+ runGsc.removeAttribute('aria-busy');
+ byId('gscStatus').textContent=gscFile.files.length?'文件已选择，点击分析查看新结果。':'先选择 CSV 文件。';
+});
+runGsc?.addEventListener('click',async()=>{
+ const request=++reportRequest;
+ clearReport();
  const file=gscFile?.files?.[0];if(!file){byId('gscStatus').textContent='先选择 CSV 文件。';return;}
- try{if(file.size>2*1024*1024)throw Error('文件超过 2 MB');gscResults=gscAnalyze(await file.text());renderGsc();byId('gscStatus').textContent=`解析完成，${gscResults.length} 行达到观察阈值。结果不代表流量预测；请人工核查排名、意图和业务价值。`;byId('gscDownload').disabled=gscResults.length===0;}
- catch(e){byId('gscTable')?.querySelector('tbody')?.replaceChildren();byId('gscStatus').textContent='分析失败：'+e.message;}
+ runGsc.setAttribute('aria-busy','true');
+ byId('gscStatus').textContent='正在本地读取 CSV…';
+ try{
+  if(file.size>2*1024*1024)throw Error('文件超过 2 MB');
+  const text=await file.text();
+  if(request!==reportRequest)return;
+  gscResults=gscAnalyze(text);renderGsc();byId('gscStatus').textContent=`解析完成，${gscResults.length} 行达到观察阈值。结果不代表流量预测；请人工核查排名、意图和业务价值。`;byId('gscDownload').disabled=gscResults.length===0;}
+ catch(e){if(request===reportRequest)byId('gscStatus').textContent='分析失败：'+e.message;}
+ finally{if(request===reportRequest)runGsc.removeAttribute('aria-busy')}
 });
 byId('gscTop')?.addEventListener('change',renderGsc);
 function csvSafe(value){let s=String(value??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
