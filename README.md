@@ -76,10 +76,10 @@ python3 -m http.server 8080 -d _site
 
 ## 不同人直接从适合的路线开始
 
-- **完全新手**：先用 [`diagnose.html`](_site/diagnose.html)，选择“没有网站”，执行 7 天路线。
-- **新站没收录**：使用 [`SOP：页面未被收录`](_site/sops/not-indexed.html)，不要只反复提交 URL。
-- **已有数据的站点**：将实际 GSC CSV 拖进 [`机会分析`](_site/opportunities.html)，再运行 `python3 scripts/gsc_compare.py templates/gsc-before.csv templates/gsc-after.csv --output gsc-diff.csv` 练习同口径比较。
-- **企业咨询服务**：先看 [`B2B 七天路线`](_site/routes.html#route-b2b) 与 [`案例：AI 专业服务 90 天路线`](examples/04-andy-seo-business.md)。
+- **完全新手**：先用 [`diagnose.html`](https://aipmandy.github.io/seo-handbook/diagnose.html)，选择“没有网站”，执行 7 天路线。
+- **新站没收录**：使用 [`SOP：页面未被收录`](https://aipmandy.github.io/seo-handbook/sops/not-indexed.html)，不要只反复提交 URL。
+- **已有数据的站点**：将实际 GSC CSV 拖进 [`机会分析`](https://aipmandy.github.io/seo-handbook/opportunities.html)，再运行 `python3 scripts/gsc_compare.py templates/gsc-before.csv templates/gsc-after.csv --output gsc-diff.csv` 练习同口径比较。
+- **企业咨询服务**：先看 [`B2B 七天路线`](https://aipmandy.github.io/seo-handbook/routes.html#route-b2b) 与 [`案例：AI 专业服务 90 天路线`](examples/04-andy-seo-business.md)。
 - **本地与跨境业务**：分别从 `routes.html` 的 local/global-ai 路线进入。
 
 ## 面向三种读者的入口
