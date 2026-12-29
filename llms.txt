@@ -12,7 +12,7 @@
 ## 这是什么
 
 !SEO 保姆级教程网站预览assets/site-preview.png
-作者：AI酋长 Andy ｜ 个人网站https://metaver.vip/ ｜ 开源主页https://github.com/AIPMAndy
+作者：AI酋长Andy ｜ 个人网站https://metaver.vip/ ｜ 开源主页https://github.com/AIPMAndy
 
 ## 内容目录
 

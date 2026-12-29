@@ -51,7 +51,7 @@ class TestCurriculum(unittest.TestCase):
                 self.assertIn(contact,content)
     def test_contact_page_is_discoverable(self):
         contact=(ROOT/'_site/contact.html').read_text(encoding='utf-8')
-        self.assertIn('<h1>联系 AI 酋长 Andy</h1>',contact)
+        self.assertIn('<h1>联系 AI酋长Andy</h1>',contact)
         self.assertIn('data-wechat="AIPMAndy"',contact)
         sitemap=(ROOT/'_site/sitemap.xml').read_text(encoding='utf-8')
         self.assertIn('https://aipmandy.github.io/seo-handbook/contact.html',sitemap)

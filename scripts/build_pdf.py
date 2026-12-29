@@ -58,7 +58,7 @@ def make_html():
     css=r"""
 @page{size:A4;margin:21mm 19mm 20mm;@top-left{content:"SEO HANDBOOK  /  AIPMAndy";font:9px "Noto Sans CJK SC",sans-serif;color:#667085}
 @top-right{content:"OPEN SOURCE  /  2026";font:9px "Noto Sans CJK SC",sans-serif;color:#667085}
-@bottom-left{content:"AI 酋长 Andy  ·  metaver.vip  ·  AIPMAndy";font:9px "Noto Sans CJK SC",sans-serif;color:#8a919d}
+@bottom-left{content:"AI酋长Andy  ·  metaver.vip  ·  AIPMAndy";font:9px "Noto Sans CJK SC",sans-serif;color:#8a919d}
 @bottom-right{content:counter(page);font:10px "Noto Sans CJK SC",sans-serif;color:#677080}}
 @page cover{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
 html{font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;color:#101828;font-size:10.2pt;line-height:1.72}
@@ -100,18 +100,18 @@ ol.steps{list-style:none;padding:0}
 .small{color:#59677a;font-size:9pt}
 """
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<title>SEO 实战保姆级攻略 · AI 酋长 Andy</title><style>{css}</style></head><body>
+<title>SEO 实战保姆级攻略 · AI酋长Andy</title><style>{css}</style></head><body>
 <section class="cover"><div class="eyebrow">STAR AWAKENING / PRACTICAL KNOWLEDGE SERIES</div>
 <div class="rule"></div><h1>SEO<br><em>实战保姆级攻略</em></h1>
 <p class="subtitle">41 章实操课程 · 13 套 SOP · 6 条 7 天路线<br>
 从真实需求、可抓取页面到可核验的咨询与转化链路。</p>
-<div class="edition">AI 酋长 Andy · 2026-11-15 版<br>免费开源 · 不承诺搜索排名、询盘数量或收入结果<br>微信：AIPMAndy</div></section>
+<div class="edition">AI酋长Andy · 2026-11-15 版<br>免费开源 · 不承诺搜索排名、询盘数量或收入结果<br>微信：AIPMAndy</div></section>
 <section class="intro"><div class="overline">READ THIS FIRST</div><h2>用事实替代流量幻觉</h2>
 <p>本手册由 <b>data/chapters.json</b>、<b>data/sops.json</b>、<b>data/routes.json</b> 与
 <b>data/sources.json</b> 自动生成。每项练习请保存日期、原始证据与结论边界。</p>
 <p>全部“示例”均为<strong>教学模拟</strong>，不得当作真实客户业绩。官方来源的“核验日期”取自源数据，
 不代表重新核实了今天的网页；平台规则可能变化，请以链接中的官方页面为准。</p>
-<div class="contact"><b>作者与公开联系渠道</b><p>AI 酋长 Andy · 微信 <b>AIPMAndy</b><br>
+<div class="contact"><b>作者与公开联系渠道</b><p>AI酋长Andy · 微信 <b>AIPMAndy</b><br>
 个人官网：{a('https://metaver.vip/','https://metaver.vip/')}<br>
 公司官网：{a('https://www.a6no1.cn/','https://www.a6no1.cn/')}<br>
 咨询服务：{a('https://metaver.vip/services','https://metaver.vip/services')}<br>
