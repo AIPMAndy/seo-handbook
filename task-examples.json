@@ -1,0 +1,270 @@
+{
+  "product": "seo-handbook",
+  "title": {
+    "zh": "收录、点击与咨询",
+    "en": "Indexing, clicks and enquiries"
+  },
+  "canonical": "https://aipmandy.github.io/seo-handbook/",
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "access": {
+    "login": false,
+    "submission": false,
+    "api": false,
+    "writes": false,
+    "scope": "Local worksheet only. No progress updates, messages or payments."
+  },
+  "privacy": {
+    "zh": "输入只在本页处理。不要填写客户资料，也不要将输入放进链接。",
+    "en": "Entries stay on this page. Omit customer data and keep inputs out of links."
+  },
+  "evidence": {
+    "zh": "教学模拟，链接说明方法，示例数字不代表实际经营结果。",
+    "en": "Simulations only. Sources document the method. Figures are not observed results."
+  },
+  "reading": "https://aipmandy.github.io/seo-handbook/llms.txt",
+  "guide": "https://aipmandy.github.io/seo-handbook/agent-guide.md",
+  "reference": "https://aipmandy.github.io/seo-handbook/#worked-example",
+  "rule": {
+    "zh": "最多 9 位非负整数，不输入逗号。",
+    "en": "Use up to nine digits without decimal points or commas."
+  },
+  "method": {
+    "zh": "100 × 第二项 ÷ 第一项，最多两位小数。极小非零比率显示 <0.01%，极接近 100% 时显示 >99.99%。",
+    "en": "100 × second count / first count, at most two decimals. Nonzero near-zero and near-full rates display <0.01% and >99.99%."
+  },
+  "validation": {
+    "zh": "同一批次、相同范围，第一项大于 0，第二项不能超过第一项。未知数先核实，不能直接填零。",
+    "en": "Use the same cohort and scope. The first count must be positive. The second cannot exceed it. Verify missing counts first."
+  },
+  "conversion": {
+    "zh": "确认自然搜索来源、具体需求和跟进许可。排除测试、重复和垃圾信息。",
+    "en": "Require organic attribution, need and consent. Exclude duplicates, tests and spam."
+  },
+  "actions": {
+    "form": "#wk-form",
+    "submit": "#wk-form button[type=\"submit\"]",
+    "example": "#wk-example",
+    "label": "#wk-label",
+    "result": "#wk-head",
+    "explanation": "#wk-basis",
+    "steps": "#wk-list",
+    "error": "#wk-error"
+  },
+  "onError": {
+    "zh": "核对标错的字段后重试。错误时仍可见的教学示例不能当作结果。",
+    "en": "Correct the indicated field and resubmit. Do not read a worked example as the result of a failed calculation."
+  },
+  "tasks": [
+    {
+      "id": "exercise-1",
+      "entry": "https://aipmandy.github.io/seo-handbook/?lang=zh&check=indexing#worksheet",
+      "question": {
+        "zh": "计划收录 200 页，只收了 14 页，怎么看？",
+        "en": "Only 14 of 200 intended pages are indexed. What does that mean?"
+      },
+      "answer": {
+        "zh": "按同一核查日的规范网址去重，14 ÷ 200 = 7%。分母只算准备收录的页面，排除重定向、重复页和主动禁止索引的页面。",
+        "en": "Deduplicate canonical URLs on the same review date. 14 ÷ 200 = 7%. Exclude redirects, duplicates and intentionally excluded pages."
+      },
+      "limits": {
+        "zh": "实际收录需用搜索平台的索引报告或网址检查确认。能打开或列在站点地图里只说明有访问路径。",
+        "en": "Check index reports or URL inspection for actual indexing. A reachable page or sitemap entry only provides a discovery path."
+      },
+      "fields": [
+        {
+          "name": "intended_pages",
+          "selector": "#wk-field-0",
+          "label": {
+            "zh": "应被收录的页面数",
+            "en": "Pages intended for indexing"
+          },
+          "unit": "页",
+          "required": true,
+          "example": "200",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999999
+        },
+        {
+          "name": "indexed_pages",
+          "selector": "#wk-field-1",
+          "label": {
+            "zh": "其中已收录的页面数",
+            "en": "Indexed pages"
+          },
+          "unit": "页",
+          "required": true,
+          "example": "14",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999,
+          "maxField": "intended_pages"
+        }
+      ],
+      "expected": {
+        "headlineIncludes": "7%"
+      },
+      "workedExample": "https://aipmandy.github.io/seo-handbook/#exercise-1",
+      "source": [
+        {
+          "name": {
+            "zh": "第 2 章 · 抓取与索引",
+            "en": "2 · Indexing"
+          },
+          "url": "https://aipmandy.github.io/seo-handbook/lessons/02-start.html"
+        }
+      ],
+      "next": {
+        "title": {
+          "zh": "复核搜索数据",
+          "en": "Review search data"
+        },
+        "url": "https://aipmandy.github.io/seo-handbook/opportunities.html"
+      }
+    },
+    {
+      "id": "exercise-2",
+      "entry": "https://aipmandy.github.io/seo-handbook/?lang=zh&check=clicks#worksheet",
+      "question": {
+        "zh": "1,200 次展现带来 48 次点击，点击率多少？",
+        "en": "What is the click-through rate for 48 clicks on 1,200 impressions?"
+      },
+      "answer": {
+        "zh": "同一报表范围的点击次数 ÷ 展现次数，48 ÷ 1,200 = 4%。按相同日期、页面和搜索类型复查。",
+        "en": "Divide clicks by impressions for one reporting scope. 48 ÷ 1,200 = 4%. Match dates, page and search type."
+      },
+      "limits": {
+        "zh": "分开比较品牌词和非品牌词，点击后是否咨询需要其他证据。",
+        "en": "Separate branded and non-branded queries. A click alone cannot verify an enquiry."
+      },
+      "fields": [
+        {
+          "name": "impressions",
+          "selector": "#wk-field-0",
+          "label": {
+            "zh": "搜索展现次数",
+            "en": "Search impressions"
+          },
+          "unit": "次",
+          "required": true,
+          "example": "1200",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999999
+        },
+        {
+          "name": "clicks",
+          "selector": "#wk-field-1",
+          "label": {
+            "zh": "搜索点击次数",
+            "en": "Search clicks"
+          },
+          "unit": "次",
+          "required": true,
+          "example": "48",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999,
+          "maxField": "impressions"
+        }
+      ],
+      "expected": {
+        "headlineIncludes": "4%"
+      },
+      "workedExample": "https://aipmandy.github.io/seo-handbook/#exercise-2",
+      "source": [
+        {
+          "name": {
+            "zh": "第 30 章 · 点击率",
+            "en": "30 · CTR"
+          },
+          "url": "https://aipmandy.github.io/seo-handbook/lessons/30-analytics.html"
+        }
+      ],
+      "next": {
+        "title": {
+          "zh": "复核搜索数据",
+          "en": "Review search data"
+        },
+        "url": "https://aipmandy.github.io/seo-handbook/opportunities.html"
+      }
+    },
+    {
+      "id": "exercise-3",
+      "entry": "https://aipmandy.github.io/seo-handbook/?lang=zh&check=leads#worksheet",
+      "question": {
+        "zh": "300 位自然搜索访客带来 6 位有效咨询者，怎么算？",
+        "en": "How do I measure six qualified enquiries from 300 organic visitors?"
+      },
+      "answer": {
+        "zh": "用同一归因期内的去重人数。6 ÷ 300 = 2%。核实搜索来源、具体需求和跟进许可后才计入分子。",
+        "en": "Deduplicate visitors within one attribution window. 6 ÷ 300 = 2%. Verify organic source, a specific need and permission to follow up before counting an enquiry."
+      },
+      "limits": {
+        "zh": "筛掉测试、重复和垃圾信息。点击或复制入口单列，成交另凭实际支付确认。",
+        "en": "Exclude test, duplicate and spam records. Log contact clicks separately. Confirm purchases with payment records."
+      },
+      "fields": [
+        {
+          "name": "organic_visitors",
+          "selector": "#wk-field-0",
+          "label": {
+            "zh": "自然搜索访客数",
+            "en": "Organic visitors"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "300",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999999
+        },
+        {
+          "name": "qualified_enquirers",
+          "selector": "#wk-field-1",
+          "label": {
+            "zh": "其中有效咨询人数",
+            "en": "Visitors with a qualified enquiry"
+          },
+          "unit": "人",
+          "required": true,
+          "example": "6",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999,
+          "maxField": "organic_visitors"
+        }
+      ],
+      "expected": {
+        "headlineIncludes": "2%"
+      },
+      "workedExample": "https://aipmandy.github.io/seo-handbook/#exercise-3",
+      "source": [
+        {
+          "name": {
+            "zh": "第 28 章 · 线索",
+            "en": "28 · Leads"
+          },
+          "url": "https://aipmandy.github.io/seo-handbook/lessons/28-analytics.html"
+        },
+        {
+          "name": {
+            "zh": "第 40 章 · 转化",
+            "en": "40 · Conversion"
+          },
+          "url": "https://aipmandy.github.io/seo-handbook/lessons/40-growth.html"
+        }
+      ],
+      "next": {
+        "title": {
+          "zh": "复核搜索数据",
+          "en": "Review search data"
+        },
+        "url": "https://aipmandy.github.io/seo-handbook/opportunities.html"
+      }
+    }
+  ]
+}

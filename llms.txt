@@ -9,9 +9,22 @@
 - 语言：中文（zh-CN）
 - 最近更新：2026-11-14
 
+## [练习与方法出处](https://aipmandy.github.io/seo-handbook/#worked-example)
+
+[智能体指南](https://aipmandy.github.io/seo-handbook/agent-guide.md) · [JSON 输入、错误及预期输出](https://aipmandy.github.io/seo-handbook/task-examples.json) · [打开练习](https://aipmandy.github.io/seo-handbook/#worksheet)
+
+教学模拟，链接说明方法，示例数字不代表实际经营结果。无需登录。输入只在本页处理。不要填写客户资料，也不要将输入放进链接。
+
+100 × 第二项 ÷ 第一项，最多两位小数。极小非零比率显示 <0.01%，极接近 100% 时显示 >99.99%。同一批次、相同范围，第一项大于 0，第二项不能超过第一项。未知数先核实，不能直接填零。
+
+确认自然搜索来源、具体需求和跟进许可。排除测试、重复和垃圾信息。
+
+- [计划收录 200 页，只收了 14 页，怎么看？](https://aipmandy.github.io/seo-handbook/#exercise-1) 按同一核查日的规范网址去重，14 ÷ 200 = 7%。分母只算准备收录的页面，排除重定向、重复页和主动禁止索引的页面。
+- [1,200 次展现带来 48 次点击，点击率多少？](https://aipmandy.github.io/seo-handbook/#exercise-2) 同一报表范围的点击次数 ÷ 展现次数，48 ÷ 1,200 = 4%。按相同日期、页面和搜索类型复查。
+- [300 位自然搜索访客带来 6 位有效咨询者，怎么算？](https://aipmandy.github.io/seo-handbook/#exercise-3) 用同一归因期内的去重人数。6 ÷ 300 = 2%。核实搜索来源、具体需求和跟进许可后才计入分子。
+
 ## 这是什么
 
-!SEO 保姆级教程网站预览assets/site-preview.png
 作者：AI酋长Andy ｜ 个人网站https://metaver.vip/ ｜ 开源主页https://github.com/AIPMAndy
 
 ## 内容目录
