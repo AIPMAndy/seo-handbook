@@ -4,11 +4,11 @@
 
 ![SEO 保姆级教程网站预览](assets/site-preview.png)
 
-**作者：AI酋长 Andy** ｜ [个人网站](https://metaver.vip/) ｜ [开源主页](https://github.com/AIPMAndy)
+**作者：AI酋长Andy** ｜ [个人网站](https://metaver.vip/) ｜ [开源主页](https://github.com/AIPMAndy)
 
 - GitHub 仓库：<https://github.com/AIPMAndy/seo-handbook>
 - GitHub Pages：<https://aipmandy.github.io/seo-handbook/>
-- **联系作者**：[AI 酋长 Andy 个人官网](https://metaver.vip/) · [咨询服务](https://metaver.vip/services) · **个人微信 `AIPMAndy`**（在微信搜索添加，网站支持一键复制）
+- **联系作者**：[AI酋长Andy 个人官网](https://metaver.vip/) · [咨询服务](https://metaver.vip/services) · **个人微信 `AIPMAndy`**（在微信搜索添加，网站支持一键复制）
 - **发布状态**：`main` 分支已上传完整源码；GitHub Actions 的 `verify` 和 `deploy` 均执行成功。部署成功不代表已完成第三方 HTTP 200 与手机浏览器交互验收，这两项仍待实测。
 
 <!-- andy-geo:start -->
